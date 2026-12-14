@@ -1,0 +1,9 @@
+# Run the backend in Docker:  docker compose up --build   ->  http://localhost:8000/health
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      CORS_ORIGINS: "http://localhost:5173,http://127.0.0.1:5173"
+      MODEL_PATH: "models/isl_model.joblib"

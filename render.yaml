@@ -1,0 +1,16 @@
+# Render Blueprint: New + > Blueprint > pick your GitHub repo.
+services:
+  - type: web
+    name: isl-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        sync: false   # set to your frontend URL, e.g. https://your-app.vercel.app
+      - key: ENABLE_TEACH
+        value: "false"   # stop strangers retraining your public model
+      - key: MIN_CONFIDENCE
+        value: "0.55"
